@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Petology</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="logo_bloque">
+      <div class="logo"></div>
+      <b>PETOLOGY</b>
+    </div>
+    <nav class="menu_bloque">
+      <a href="#">Inicio</a>
+      <a href="#">Nosotros</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#">Contáctanos</a>
+    </nav>
+    <div class="CTA">
+      <button onclick="location.href='#adopcion'">Adoptar</button>
+    </div>
+  </header>
+
+  <main style="padding: 2rem; text-align:center;">
+    <h1>Bienvenido a Petology 🐾</h1>
+    <p>Cuidamos a tus mascotas con amor y dedicación.</p>
+  </main>
+
+  <!-- CARRUSEL -->
+  <section id="carrusel">
+    <div class="carrusel-container">
+      <div class="carrusel-slide active">
+        <h2>Nuestros Servicios</h2>
+        <div class="servicios-grid">
+          <div class="servicio-card"><h3>🐶 Adopción</h3><p>“Damos una segunda oportunidad a perros y gatos que buscan un hogar lleno de cariño 💖. Encuentra aquí a tu nuevo mejor amigo 🐶🐱 y cambia su vida para siempre ✨.”</p></div>
+          <div class="servicio-card"><h3>🛒 Accesorios</h3><p>“Todo lo que tu mascota necesita en un solo lugar 🏪: collares, correas, juguetes, camas y mucho más 🐾, con la mejor calidad y amor por los animales 💕.”</p></div>
+          <div class="servicio-card"><h3>🏠 Cuidado Temporal</h3><p>“¿Necesitas ausentarte por unos días? ⏳ Nosotros cuidamos de tu mascota en un ambiente seguro 🛏️, alegre y lleno de cariño 💖 hasta que vuelvas.”</p></div>
+        </div>
+      </div>
+      <div class="carrusel-slide"><h2>Sobre Nosotros</h2><p>En Petology creemos que cada mascota merece amor y cuidado de nuestros compañeros de vida.</p></div>
+      <div class="carrusel-slide"><h2>Contáctanos</h2><p>Email: contacto@petology.com</p></div>
+      <div class="carrusel-controles"><button class="prev">⬅</button><button class="next">➡</button></div>
+    </div>
+  </section>
+
+  <!-- ADOPCIÓN -->
+  <section id="adopcion">
+    <h2>Perros en Adopción 🐾</h2>
+    <div class="adopcion-grid">
+      <div class="adopcion-card">
+        <img src="https://placedog.net/300/200?id=1" alt="Perro 1">
+        <p>Rex es un labrador lleno de energía y vitalidad 🐕⚡. Es juguetón, cariñoso y siempre está listo para correr tras una pelota 🎾. Necesita un hogar donde pueda ejercitarse y recibir todo el amor que merece 💖.</p>
+        <button class="btn-adoptar" data-perro="Rex">Adoptar</button>
+      </div>
+      <div class="adopcion-card">
+        <img src="https://placedog.net/300/200?id=2" alt="Perro 2">
+        <p>Luna es una husky tranquila y muy noble ❄️🐺. Le encanta caminar largas distancias 🚶‍♀️ y disfrutar del aire libre 🌲. Es una perrita fiel que busca una familia que la acompañe en nuevas aventuras 🏔️.</p>
+        <button class="btn-adoptar" data-perro="Luna">Adoptar</button>
+      </div>
+      <div class="adopcion-card">
+        <img src="https://placedog.net/300/200?id=3" alt="Perro 3">
+        <p>Max es un beagle curioso y divertido 🐶🔍. Siempre está explorando y aprendiendo cosas nuevas 🌟. Tiene muchísima energía y es perfecto para una familia activa que quiera un compañero alegre y juguetón 🐾.</p>
+        <button class="btn-adoptar" data-perro="Max">Adoptar</button>
+      </div>
+      <div class="adopcion-card">
+        <img src="https://placedog.net/300/200?id=4" alt="Perro 4">
+        <p>Bella es una bulldog francesa dulce y tranquila 🐕💤. Le encanta dormir al sol ☀️ y recibir mimos constantes 🤗. Es ideal para hogares pequeños 🏠 y para quienes busquen un perrito calmado y lleno de ternura 💖.</p>
+        <button class="btn-adoptar" data-perro="Bella">Adoptar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMULARIO DE ADOPCIÓN (MODAL) -->
+  <div id="modal-form" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2 id="form-title">Formulario de Adopción</h2>
+      <form id="adopcionForm">
+        <label>¿Tienes espacio suficiente en tu hogar?</label>
+        <select name="espacio" required>
+          <option value="">Selecciona</option>
+          <option value="si">Sí</option>
+          <option value="no">No</option>
+        </select>
+
+        <label>¿Tienes tiempo diario para dedicarle?</label>
+        <select name="tiempo" required>
+          <option value="">Selecciona</option>
+          <option value="si">Sí</option>
+          <option value="no">No</option>
+        </select>
+
+        <label>¿Cuentas con recursos económicos para su cuidado?</label>
+        <select name="recursos" required>
+          <option value="">Selecciona</option>
+          <option value="si">Sí</option>
+          <option value="no">No</option>
+        </select>
+
+        <button type="submit">Enviar Solicitud</button>
+      </form>
+      <p id="resultado"></p>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script>
+  // Carrusel
+  document.addEventListener("DOMContentLoaded", () => {
+    const slides = document.querySelectorAll('.carrusel-slide');
+    const prevBtn = document.querySelector('.prev');
+    const nextBtn = document.querySelector('.next');
+    let current = 0;
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => slide.classList.toggle('active', i === index));
+    }
+
+    prevBtn.addEventListener('click', () => { current = (current - 1 + slides.length) % slides.length; showSlide(current); });
+    nextBtn.addEventListener('click', () => { current = (current + 1) % slides.length; showSlide(current); });
+
+    setInterval(() => { current = (current + 1) % slides.length; showSlide(current); }, 6000);
+  });
+
+  // Modal adopción
+  const modal = document.getElementById("modal-form");
+  const closeBtn = document.querySelector(".close");
+  const form = document.getElementById("adopcionForm");
+  const resultado = document.getElementById("resultado");
+  const title = document.getElementById("form-title");
+
+  document.querySelectorAll(".btn-adoptar").forEach(btn => {
+    btn.addEventListener("click", () => {
+      title.textContent = `Formulario de adopción para ${btn.dataset.perro}`;
+      modal.style.display = "flex";
+      resultado.textContent = "";
+      form.reset();
+    });
+  });
+
+  closeBtn.onclick = () => modal.style.display = "none";
+  window.onclick = e => { if (e.target == modal) modal.style.display = "none"; };
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const espacio = data.get("espacio");
+    const tiempo = data.get("tiempo");
+    const recursos = data.get("recursos");
+
+    if (espacio === "si" && tiempo === "si" && recursos === "si") {
+      resultado.textContent = "✅ ¡Felicidades! Eres apto para la adopción.";
+      resultado.style.color = "green";
+    } else {
+      resultado.textContent = "❌ Lo sentimos, por ahora no cumples los requisitos.";
+      resultado.style.color = "red";
+    }
+  });
+  </script>
+</body>
+</html>

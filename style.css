@@ -1,0 +1,107 @@
+:root {
+  --logo: url('https://plantillashtmlgratis.com/wp-content/themes/helium-child/vista_previa/page280/petology/images/logo.png');
+  --boton-cancelar: #4da6a6;
+  --espacio-elementos: 1.5rem;
+  --color-principal: #c577b3;
+  --color-secundario: #7feec3;
+  --texto: #2a2a2a;
+  --fuente: 'Arial', sans-serif;
+}
+
+/* RESET */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: var(--fuente);
+  background: url("https://lacaseta.es/wp-content/uploads/2024/05/yorkshire-terrier-raza.jpg") no-repeat center center fixed;
+  background-size: cover;
+  color: var(--texto);
+  line-height: 1.6;
+}
+
+body::before {
+  content: "";
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(255, 255, 255, 0.7);
+  z-index: -1;
+}
+
+/* HEADER */
+header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: var(--espacio-elementos);
+  background: rgba(135, 229, 187, 0.722);
+  position: sticky; top: 0; z-index: 10;
+}
+
+.logo_bloque { display: flex; flex-direction: column; align-items: center; gap: .5rem; }
+.logo { width: 80px; height: 80px; background-image: var(--logo); background-size: contain; background-repeat: no-repeat; }
+.logo_bloque b { font-size: 1.2rem; color: var(--color-principal); letter-spacing: 2px; }
+
+.menu_bloque { display: flex; gap: var(--espacio-elementos); }
+.menu_bloque a { text-decoration: none; color: var(--texto); font-weight: bold; }
+.menu_bloque a:hover { color: var(--color-principal); }
+
+.CTA button {
+  padding: .6rem 1.2rem; border: none; border-radius: 8px;
+  background: var(--color-principal); color: white; font-weight: bold; cursor: pointer;
+}
+.CTA button:hover { background: var(--boton-cancelar); }
+
+/* SERVICIOS / CARRUSEL */
+#carrusel { padding: 4rem 2rem; background: var(--color-secundario); border-radius: 16px; margin: 2rem auto; max-width: 1100px; text-align: center; }
+.servicios-grid { display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center; }
+.servicio-card { background: rgba(151, 222, 80, 0.307); padding: 2rem; border-radius: 16px; width: 250px; }
+
+.carrusel-slide { display: none; }
+.carrusel-slide.active { display: block; }
+.carrusel-controles { margin-top: 2rem; display: flex; justify-content: center; gap: 1rem; }
+.carrusel-controles button { padding: 0.6rem 1rem; border: none; border-radius: 8px; background: var(--color-principal); color: white; cursor: pointer; }
+.carrusel-controles button:hover { background: var(--boton-cancelar); }
+
+/* ADOPCIÓN */
+#adopcion { padding: 4rem 2rem; background: var(--color-secundario); border-radius: 16px; margin: 2rem auto; max-width: 1100px; text-align: center; }
+.adopcion-grid { display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center; }
+.adopcion-card { background: rgba(151, 222, 80, 0.307); border-radius: 16px; overflow: hidden; width: 250px; box-shadow: 0 4px 10px rgba(60,185,252,0.15); }
+.adopcion-card img { width: 100%; }
+.adopcion-card p { padding: 1rem; font-weight: bold; }
+.adopcion-card button { margin: 1rem; padding: .5rem 1rem; background: var(--color-principal); color: white; border: none; border-radius: 8px; cursor: pointer; }
+.adopcion-card button:hover { background: var(--boton-cancelar); }
+
+/* MODAL */
+.modal {
+  display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5); justify-content: center; align-items: center;
+}
+.modal-content {
+  background: white; padding: 2rem; border-radius: 16px; width: 90%; max-width: 400px; text-align: center;
+}
+.close { float: right; font-size: 1.5rem; cursor: pointer; }
+.modal form { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
+.modal button { padding: .6rem 1.2rem; border: none; border-radius: 8px; background: var(--color-principal); color: white; font-weight: bold; cursor: pointer; }
+.modal button:hover { background: var(--boton-cancelar); }
+
+@media (max-width: 1024px) {
+  header { flex-direction: column; gap: 1rem; }
+  .menu_bloque { gap: 1rem; }
+  .servicio-card, .adopcion-card { width: 220px; }
+}
+
+/* Móviles */
+@media (max-width: 768px) {
+  header { flex-direction: column; text-align: center; }
+  .logo { width: 60px; height: 60px; }
+  .logo_bloque b { font-size: 1rem; }
+  .menu_bloque { flex-direction: column; gap: 0.8rem; }
+  .servicios-grid, .adopcion-grid { flex-direction: column; align-items: center; }
+  .servicio-card, .adopcion-card { width: 90%; }
+  #carrusel, #adopcion { padding: 2rem 1rem; }
+}
+
+/* Extra pequeño (menos de 480px) */
+@media (max-width: 480px) {
+  body { font-size: 14px; }
+  .CTA button { width: 100%; padding: 0.8rem; }
+  .modal-content { width: 95%; }
+  .servicio-card, .adopcion-card { width: 100%; }
+}
